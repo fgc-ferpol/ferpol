@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FERPOL Arquitectura Tècnica i Edificació | Lleida</title>
+
+  <!-- =====================================================================
+       1. DISSENY (CSS) - Controla els colors, lletres i mides de tota la web
+       ===================================================================== -->
+  <style>
+    :root {
+      /* COLORS: Pots canviar els codis per ajustar la paleta */
+      --fons: #faf9f7;        /* Blanc trencat suau */
+      --blanc: #ffffff;       /* Targetes i capçalera */
+      --text: #222222;        /* Gris molt fosc */
+      --text-suau: #5a5a5a;   /* Gris mitjà per a descripcions */
+      --accent: #b07d62;      /* Detall càlid (terracota/fusta) */
+      --vora: #e5e2dc;        /* Línies divisòries */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--fons);
+      color: var(--text);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    .container { width: 90%; max-width: 1100px; margin: 0 auto; }
+
+    /* Capçalera i Menú */
+    header {
+      background: var(--blanc);
+      border-bottom: 1px solid var(--vora);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand { display: flex; align-items: center; gap: 0.75rem; cursor: pointer; }
+    .brand-logo {
+      height: 42px; width: 42px;
+      background: var(--vora);
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; color: var(--text-suau);
+      object-fit: contain;
+    }
+    .brand-text h1 { font-size: 1.2rem; letter-spacing: 0.05em; }
+    .brand-text span { font-size: 0.75rem; color: var(--text-suau); display: block; }
+
+    .nav-links { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+    .nav-links button.menu-btn {
+      background: none; border: none; font-size: 0.95rem; font-weight: 500;
+      cursor: pointer; color: var(--text); padding: 0.25rem 0;
+    }
+    .nav-links button.menu-btn:hover,
+    .nav-links button.menu-btn.active { color: var(--accent); border-bottom: 2px solid var(--accent); }
+
+    /* Selector d'idioma */
+    .lang-switcher { display: flex; gap: 0.3rem; border-left: 1px solid var(--vora); padding-left: 1rem; }
+    .lang-btn {
+      background: none; border: 1px solid var(--vora); padding: 0.2rem 0.5rem;
+      font-size: 0.78rem; cursor: pointer; border-radius: 3px; color: var(--text-suau);
+    }
+    .lang-btn.active, .lang-btn:hover { background: var(--text); color: #fff; border-color: var(--text); }
+
+    /* Seccions (només es mostra la que té la classe .active) */
+    main { flex: 1; }
+    .page { display: none; padding: 3.5rem 0; }
+    .page.active { display: block; }
+
+    .title { font-size: 2rem; margin-bottom: 0.75rem; }
+    .subtitle { color: var(--text-suau); max-width: 680px; margin-bottom: 2rem; }
+
+    /* Hero (Inici) */
+    .hero {
+      background: var(--blanc);
+      padding: 3.5rem 2rem;
+      border: 1px solid var(--vora);
+      border-radius: 6px;
+      margin-bottom: 3rem;
+    }
+    .hero h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); line-height: 1.2; margin-bottom: 1rem; }
+
+    /* Botons */
+    .btn {
+      display: inline-block; padding: 0.7rem 1.4rem; background: var(--text);
+      color: #fff; border: none; border-radius: 4px; font-size: 0.92rem;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .btn:hover { background: var(--accent); }
+
+    /* Graelles i Targetes */
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.75rem; }
+
+    .card {
+      background: var(--blanc);
+      border: 1px solid var(--vora);
+      padding: 1.5rem;
+      border-radius: 6px;
+    }
+    .accent-line { width: 32px; height: 3px; background: var(--accent); margin-bottom: 0.9rem; }
+    .card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+    .card p { font-size: 0.94rem; color: var(--text-suau); }
+
+    /* Sketchfab, Gràfics i Comparativa */
+    .sketchfab-box {
+      width: 100%; aspect-ratio: 16 / 9; background: #eceae5;
+      border: 1px solid var(--vora); border-radius: 4px; margin: 1rem 0;
+      display: flex; align-items: center; justify-content: center; color: var(--text-suau);
+      overflow: hidden; font-size: 0.9rem; text-align: center; padding: 1rem;
+    }
+    .sketchfab-box iframe { width: 100%; height: 100%; border: 0; }
+
+    .compare-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem; }
+    .compare-pair img, .chart-img {
+      width: 100%; height: 200px; object-fit: cover;
+      background: #eceae5; border: 1px solid var(--vora); border-radius: 4px;
+    }
+    .caption { font-size: 0.82rem; color: var(--text-suau); display: block; margin-top: 0.25rem; }
+    .analysis-list { list-style: none; font-size: 0.92rem; margin-top: 0.5rem; }
+    .analysis-list li { margin-bottom: 0.35rem; }
+
+    /* Perfils de l'Equip */
+    .profile-head { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 1.25rem; }
+    .profile-img {
+      width: 150px; height: 150px; object-fit: cover; border-radius: 6px;
+      background: #eceae5; border: 1px solid var(--vora);
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.75rem; }
+    .tag {
+      background: var(--fons); border: 1px solid var(--vora);
+      padding: 0.3rem 0.65rem; border-radius: 4px; font-size: 0.82rem;
+    }
+
+    /* Formulari de Contacte */
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 0.3rem; }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 0.65rem; border: 1px solid var(--vora);
+      border-radius: 4px; font-family: inherit; font-size: 0.95rem;
+    }
+
+    footer {
+      background: var(--blanc); border-top: 1px solid var(--vora);
+      padding: 1.5rem 0; text-align: center; font-size: 0.85rem; color: var(--text-suau);
+    }
+
+    /* Adaptació mòbil */
+    @media (max-width: 768px) {
+      .nav-bar { flex-direction: column; align-items: flex-start; }
+      .lang-switcher { border-left: none; padding-left: 0; }
+      .compare-pair { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       2. CAPÇALERA I MENÚ PRINCIPAL
+       ===================================================================== -->
+  <header>
+    <div class="container nav-bar">
+      <div class="brand" onclick="showPage('inici')">
+        <!-- CANVIA EL LOGOTIP AQUÍ: substitueix el div per <img src="img/logo.png" alt="Logo" class="brand-logo"> -->
+        <div class="brand-logo">LOGO</div>
+        <div class="brand-text">
+          <h1>FERPOL</h1>
+          <span>Arquitectura Tècnica i Edificació · Lleida</span>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <button class="menu-btn active" data-page="inici" onclick="showPage('inici')" data-i18n="nav_home">Inici</button>
+        <button class="menu-btn" data-page="projectes" onclick="showPage('projectes')" data-i18n="nav_projects">Projectes</button>
+        <button class="menu-btn" data-page="equip" onclick="showPage('equip')" data-i18n="nav_team">Equip</button>
+        <button class="menu-btn" data-page="contacte" onclick="showPage('contacte')" data-i18n="nav_contact">Contacte</button>
+
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="ca" onclick="setLanguage('ca')">CA</button>
+          <button class="lang-btn" data-lang="es" onclick="setLanguage('es')">ES</button>
+          <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===================================================================
+         SECCIÓ 1: INICI
+         =================================================================== -->
+    <section id="inici" class="page active">
+      <div class="hero">
+        <h2 data-i18n="hero_title">Rigor tècnic i precisió en cada fase de l'edificació.</h2>
+        <p class="subtitle" data-i18n="hero_desc">Som un despatx d'arquitectura tècnica situat a Lleida especialitzat en control econòmic, documentació 3D i direcció d'obra per a projectes de nova planta i rehabilitació.</p>
+        <button class="btn" onclick="showPage('projectes')" data-i18n="hero_btn">Veure projectes</button>
+      </div>
+
+      <h2 class="title" data-i18n="services_title">Els nostres serveis</h2>
+      <p class="subtitle" data-i18n="services_sub">Solucions integrals des de la presa de dades inicial fins al seguiment a peu d'obra.</p>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="accent-line"></div>
+          <h3 data-i18n="s1_title">Amidaments i pressupostos</h3>
+          <p data-i18n="s1_desc">Estudis econòmics detallats, comparatius d'ofertes i control de costos per garantir la viabilitat.</p>
+        </div>
+        <div class="card">
+          <div class="accent-line"></div>
+          <h3 data-i18n="s2_title">Aixecaments 3D i fotogrametria</h3>
+          <p data-i18n="s2_desc">Digitalització d'edificis existents, núvols de punts i modelatge BIM/3D d'alta precisió.</p>
+        </div>
+        <div class="card">
+          <div class="accent-line"></div>
+          <h3 data-i18n="s3_title">Direcció d'obra i reformes</h3>
+          <p data-i18n="s3_desc">Seguiment tècnic, control de qualitat dels materials i coordinació de reforma integral.</p>
+        </div>
+        <div class="card">
+          <div class="accent-line"></div>
+          <h3 data-i18n="s4_title">Seguretat i gestió documental</h3>
+          <p data-i18n="s4_desc">Redacció de documentació tècnica, plans de seguretat i salut i tramitació administrativa.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECCIÓ 2: PROJECTES (Sketchfab, Gràfics, Galeria i Google Colab)
+         =================================================================== -->
+    <section id="projectes" class="page">
+      <h2 class="title" data-i18n="proj_title">Encàrrecs tècnics i anàlisi</h2>
+      <p class="subtitle" data-i18n="proj_sub">Dos projectes tècnics amb models 3D interactius, gràfics, comparativa d'acabats i càlculs a Google Colab.</p>
+
+      <div class="grid-2" style="margin-bottom: 2.5rem;">
+        <!-- ENCÀRREC 1 -->
+        <div class="card">
+          <div class="accent-line"></div>
+          <h3 data-i18n="p1_title">Encàrrec 1: [Nom del Projecte 1]</h3>
+          <p data-i18n="p1_desc">Descripció breu de l'encàrrec tècnic i la metodologia utilitzada.</p>
+
+          <!-- SKETCHFAB 1: Enganxa aquí el codi <iframe> de Sketchfab (Share -> Embed) -->
+          <div class="sketchfab-box">
+            [Espai per a l'iframe 3D de Sketchfab - Projecte 1]
+          </div>
+
+          <!-- ENLLAÇ COLAB 1: Substitueix '#' pel teu enllaç de Google Colab -->
+          <a href="#" target="_blank" rel="noopener" class="btn" data-i18n="colab_btn_1">Obrir Google Colab (Projecte 1)</a>
+        </div>
+
+        <!-- ENCÀRREC 2 -->
+        <div class="card">
+          <div class="accent-line"></div>
+          <h3 data-i18n="p2_title">Encàrrec 2: [Nom del Projecte 2]</h3>
+          <p data-i18n="p2_desc">Descripció breu de l'encàrrec tècnic i l'anàlisi econòmica.</p>
+
+          <!-- SKETCHFAB 2: Enganxa aquí el codi <iframe> del segon model -->
+          <div class="sketchfab-box">
+            [Espai per a l'iframe 3D de Sketchfab - Projecte 2]
+          </div>
+
+          <!-- ENLLAÇ COLAB 2: Substitueix '#' pel teu enllaç de Google Colab -->
+          <a href="#" target="_blank" rel="noopener" class="btn" data-i18n="colab_btn_2">Obrir Google Colab (Projecte 2)</a>
+        </div>
+      </div>
+
+      <!-- GRÀFICS -->
+      <h2 class="title" style="font-size: 1.5rem;" data-i18n="charts_title">Gràfics i anàlisi de dades</h2>
+      <div class="grid-2" style="margin-bottom: 2.5rem;">
+        <div class="card">
+          <!-- CANVIA LA IMATGE DEL GRÀFIC 1 -->
+          <img src="img/grafic1.png" alt="Gràfic 1" class="chart-img">
+          <span class="caption">[Gràfic 1: Distribució de costos / pressupost]</span>
+        </div>
+        <div class="card">
+          <!-- CANVIA LA IMATGE DEL GRÀFIC 2 -->
+          <img src="img/grafic2.png" alt="Gràfic 2" class="chart-img">
+          <span class="caption">[Gràfic 2: Comparativa d'amidaments]</span>
+        </div>
+      </div>
+
+      <!-- GALERIA COMPARATIVA -->
+      <h2 class="title" style="font-size: 1.5rem;" data-i18n="gallery_title">Comparativa: Original vs. Acabat final</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="compare-pair">
+            <div>
+              <!-- CANVIA LA FOTO ORIGINAL 1 -->
+              <img src="img/p1-original.jpg" alt="Original 1">
+              <span class="caption" data-i18n="lbl_original">Foto original</span>
+            </div>
+            <div>
+              <!-- CANVIA LA FOTO FINAL 1 -->
+              <img src="img/p1-final.jpg" alt="Final 1">
+              <span class="caption" data-i18n="lbl_final">Acabat final</span>
+            </div>
+          </div>
+          <ul class="analysis-list">
+            <li><strong data-i18n="lbl_cost">Cost aproximat:</strong> [Ex: 45.000 € - 52.000 €]</li>
+            <li><strong data-i18n="lbl_buildable">Construïble realment:</strong> [Ex: Sí, respectant l'estructura]</li>
+            <li><strong data-i18n="lbl_errors">Errors a la imatge:</strong> [Ex: Trobada del paviment amb el sòcol]</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="compare-pair">
+            <div>
+              <!-- CANVIA LA FOTO ORIGINAL 2 -->
+              <img src="img/p2-original.jpg" alt="Original 2">
+              <span class="caption" data-i18n="lbl_original">Foto original</span>
+            </div>
+            <div>
+              <!-- CANVIA LA FOTO FINAL 2 -->
+              <img src="img/p2-final.jpg" alt="Final 2">
+              <span class="caption" data-i18n="lbl_final">Acabat final</span>
+            </div>
+          </div>
+          <ul class="analysis-list">
+            <li><strong data-i18n="lbl_cost">Cost aproximat:</strong> [Ex: 28.000 € - 33.000 €]</li>
+            <li><strong data-i18n="lbl_buildable">Construïble realment:</strong> [Ex: Parcialment, cal reforç]</li>
+            <li><strong data-i18n="lbl_errors">Errors a la imatge:</strong> [Ex: Perspectiva forçada a l'escala]</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECCIÓ 3: EQUIP (Els dos membres de la UdL)
+         =================================================================== -->
+    <section id="equip" class="page">
+      <h2 class="title" data-i18n="nav_team">Equip</h2>
+      <p class="subtitle" data-i18n="team_role">Estudiants d'Arquitectura Tècnica i Edificació · EPS, Universitat de Lleida (UdL)</p>
+
+      <div class="grid-2">
+        <!-- MEMBRE 1 (Edita nom, foto, resum i eines aquí) -->
+        <div class="card">
+          <div class="profile-head">
+            <img src="img/membre1.jpg" alt="Membre 1" class="profile-img">
+            <div>
+              <h3>[Nom Membre 1]</h3>
+              <p data-i18n="team_uni">EPS · Universitat de Lleida (UdL)</p>
+            </div>
+          </div>
+          <h4 data-i18n="team_cv_title">Resum del currículum</h4>
+          <p style="margin-bottom: 1rem;">[Escriu aquí la teva formació, experiència i aportació als projectes de FERPOL.]</p>
+          <h4 data-i18n="team_skills_title">Eines i competències</h4>
+          <div class="tags">
+            <span class="tag">AutoCAD</span>
+            <span class="tag">Revit</span>
+            <span class="tag">Amidaments</span>
+            <span class="tag">Modelatge 3D</span>
+          </div>
+        </div>
+
+        <!-- MEMBRE 2 (Edita nom, foto, resum i eines aquí) -->
+        <div class="card">
+          <div class="profile-head">
+            <img src="img/membre2.jpg" alt="Membre 2" class="profile-img">
+            <div>
+              <h3>[Nom Membre 2]</h3>
+              <p data-i18n="team_uni">EPS · Universitat de Lleida (UdL)</p>
+            </div>
+          </div>
+          <h4 data-i18n="team_cv_title">Resum del currículum</h4>
+          <p style="margin-bottom: 1rem;">[Escriu aquí la teva formació, experiència i aportació als projectes de FERPOL.]</p>
+          <h4 data-i18n="team_skills_title">Eines i competències</h4>
+          <div class="tags">
+            <span class="tag">AutoCAD</span>
+            <span class="tag">Revit</span>
+            <span class="tag">Pressupostos</span>
+            <span class="tag">Direcció d'obra</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECCIÓ 4: CONTACTE
+         =================================================================== -->
+    <section id="contacte" class="page">
+      <h2 class="title" data-i18n="contact_title">Contacte</h2>
+      <p class="subtitle" data-i18n="contact_sub">Escriu-nos per a qualsevol consulta tècnica o pressupost a Lleida.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <!-- CANVIA EL CORREU DEL FORMULARI AQUÍ -->
+          <form action="mailto:contacte@ferpol-arquitectura.cat" method="post" enctype="text/plain">
+            <div class="form-group">
+              <label for="nom" data-i18n="form_name">Nom</label>
+              <input type="text" id="nom" name="nom" required>
+            </div>
+            <div class="form-group">
+              <label for="correu" data-i18n="form_email">Correu electrònic</label>
+              <input type="email" id="correu" name="correu" required>
+            </div>
+            <div class="form-group">
+              <label for="missatge" data-i18n="form_msg">Missatge</label>
+              <textarea id="missatge" name="missatge" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn" data-i18n="form_send">Enviar missatge</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="accent-line"></div>
+          <h3 data-i18n="contact_info_title">Correu professional</h3>
+          <!-- Sense telèfons personals ni adreces particulars -->
+          <p style="font-size: 1.1rem; font-weight: 500; color: var(--text); margin: 0.75rem 0;">
+            <a href="mailto:contacte@ferpol-arquitectura.cat">contacte@ferpol-arquitectura.cat</a>
+          </p>
+          <p data-i18n="contact_info_note">Atenció de projectes a Lleida i província.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container" data-i18n="footer_text">© 2026 FERPOL Arquitectura Tècnica i Edificació · Lleida</div>
+  </footer>
+
+  <!-- =====================================================================
+       3. LÒGICA (JavaScript) - Canvi de seccions i d'idioma (CA / ES / EN)
+       ===================================================================== -->
+  <script>
+    // Canvia entre Inici, Projectes, Equip i Contacte
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+
+      document.querySelectorAll('.menu-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-page') === pageId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Textos en Català, Castellà i Anglès (edita'ls lliurement)
+    const translations = {
+      ca: {
+        nav_home: "Inici", nav_projects: "Projectes", nav_team: "Equip", nav_contact: "Contacte",
+        footer_text: "© 2026 FERPOL Arquitectura Tècnica i Edificació · Lleida",
+        hero_title: "Rigor tècnic i precisió en cada fase de l'edificació.",
+        hero_desc: "Som un despatx d'arquitectura tècnica situat a Lleida especialitzat en control econòmic, documentació 3D i direcció d'obra per a projectes de nova planta i rehabilitació.",
+        hero_btn: "Veure projectes",
+        services_title: "Els nostres serveis",
+        services_sub: "Solucions integrals des de la presa de dades inicial fins al seguiment a peu d'obra.",
+        s1_title: "Amidaments i pressupostos", s1_desc: "Estudis econòmics detallats, comparatius d'ofertes i control de costos per garantir la viabilitat.",
+        s2_title: "Aixecaments 3D i fotogrametria", s2_desc: "Digitalització d'edificis existents, núvols de punts i modelatge BIM/3D d'alta precisió.",
+        s3_title: "Direcció d'obra i reformes", s3_desc: "Seguiment tècnic, control de qualitat dels materials i coordinació de reforma integral.",
+        s4_title: "Seguretat i gestió documental", s4_desc: "Redacció de documentació tècnica, plans de seguretat i salut i tramitació administrativa.",
+        proj_title: "Encàrrecs tècnics i anàlisi",
+        proj_sub: "Dos projectes tècnics amb models 3D interactius, gràfics, comparativa d'acabats i càlculs a Google Colab.",
+        p1_title: "Encàrrec 1: [Nom del Projecte 1]", p1_desc: "Descripció breu de l'encàrrec tècnic i la metodologia utilitzada.",
+        p2_title: "Encàrrec 2: [Nom del Projecte 2]", p2_desc: "Descripció breu de l'encàrrec tècnic i l'anàlisi econòmica.",
+        colab_btn_1: "Obrir Google Colab (Projecte 1)", colab_btn_2: "Obrir Google Colab (Projecte 2)",
+        charts_title: "Gràfics i anàlisi de dades", gallery_title: "Comparativa: Original vs. Acabat final",
+        lbl_original: "Foto original", lbl_final: "Acabat final", lbl_cost: "Cost aproximat:",
+        lbl_buildable: "Construïble realment:", lbl_errors: "Errors a la imatge:",
+        team_role: "Estudiants d'Arquitectura Tècnica i Edificació · EPS, Universitat de Lleida (UdL)",
+        team_uni: "EPS · Universitat de Lleida (UdL)", team_cv_title: "Resum del currículum",
+        team_skills_title: "Eines i competències",
+        contact_title: "Contacte", contact_sub: "Escriu-nos per a qualsevol consulta tècnica o pressupost a Lleida.",
+        form_name: "Nom", form_email: "Correu electrònic", form_msg: "Missatge", form_send: "Enviar missatge",
+        contact_info_title: "Correu professional", contact_info_note: "Atenció de projectes a Lleida i província."
+      },
+      es: {
+        nav_home: "Inicio", nav_projects: "Proyectos", nav_team: "Equipo", nav_contact: "Contacto",
+        footer_text: "© 2026 FERPOL Arquitectura Técnica y Edificación · Lleida",
+        hero_title: "Rigor técnico y precisión en cada fase de la edificación.",
+        hero_desc: "Somos un estudio de arquitectura técnica situado en Lleida especializado en control económico, documentación 3D y dirección de obra para proyectos de obra nueva y rehabilitación.",
+        hero_btn: "Ver proyectos",
+        services_title: "Nuestros servicios",
+        services_sub: "Soluciones integrales desde la toma de datos inicial hasta el seguimiento a pie de obra.",
+        s1_title: "Mediciones y presupuestos", s1_desc: "Estudios económicos detallados, comparativos de ofertas y control de costes para garantizar la viabilidad.",
+        s2_title: "Levantamientos 3D y fotogrametría", s2_desc: "Digitalización de edificios existentes, nubes de puntos y modelado BIM/3D de alta precisión.",
+        s3_title: "Dirección de obra y reformas", s3_desc: "Seguimiento técnico, control de calidad de los materiales y coordinación de reforma integral.",
+        s4_title: "Seguridad y gestión documental", s4_desc: "Redacción de documentación técnica, planes de seguridad y salud y tramitación administrativa.",
+        proj_title: "Encargos técnicos y análisis",
+        proj_sub: "Dos proyectos técnicos con modelos 3D interactivos, gráficos, comparativa de acabados y cálculos en Google Colab.",
+        p1_title: "Encargo 1: [Nombre del Proyecto 1]", p1_desc: "Descripción breve del encargo técnico y la metodología utilizada.",
+        p2_title: "Encargo 2: [Nombre del Proyecto 2]", p2_desc: "Descripción breve del encargo técnico y el análisis económico.",
+        colab_btn_1: "Abrir Google Colab (Proyecto 1)", colab_btn_2: "Abrir Google Colab (Proyecto 2)",
+        charts_title: "Gráficos y análisis de datos", gallery_title: "Comparativa: Original vs. Acabado final",
+        lbl_original: "Foto original", lbl_final: "Acabado final", lbl_cost: "Coste aproximado:",
+        lbl_buildable: "Construible realmente:", lbl_errors: "Errores en la imagen:",
+        team_role: "Estudiantes de Arquitectura Técnica y Edificación · EPS, Universidad de Lleida (UdL)",
+        team_uni: "EPS · Universidad de Lleida (UdL)", team_cv_title: "Resumen del currículum",
+        team_skills_title: "Herramientas y competencias",
+        contact_title: "Contacto", contact_sub: "Escríbenos para cualquier consulta técnica o presupuesto en Lleida.",
+        form_name: "Nombre", form_email: "Correo electrónico", form_msg: "Mensaje", form_send: "Enviar mensaje",
+        contact_info_title: "Correo profesional", contact_info_note: "Atención de proyectos en Lleida y provincia."
+      },
+      en: {
+        nav_home: "Home", nav_projects: "Projects", nav_team: "Team", nav_contact: "Contact",
+        footer_text: "© 2026 FERPOL Technical Architecture & Building · Lleida",
+        hero_title: "Technical rigor and precision at every stage of construction.",
+        hero_desc: "We are a technical architecture studio based in Lleida specializing in cost control, 3D documentation, and construction management for new builds and renovations.",
+        hero_btn: "View projects",
+        services_title: "Our services",
+        services_sub: "Comprehensive solutions from initial site surveying to on-site supervision.",
+        s1_title: "Quantity surveying & budgets", s1_desc: "Detailed economic studies, tender comparisons, and cost control to ensure feasibility.",
+        s2_title: "3D surveying & photogrammetry", s2_desc: "Digitalization of existing buildings, point clouds, and high-precision BIM/3D modeling.",
+        s3_title: "Construction management & renovations", s3_desc: "Technical supervision, material quality control, and full renovation coordination.",
+        s4_title: "Health, safety & documentation", s4_desc: "Drafting of technical documentation, safety plans, and administrative procedures.",
+        proj_title: "Technical commissions & analysis",
+        proj_sub: "Two technical projects featuring interactive 3D models, charts, finish comparisons, and Google Colab calculations.",
+        p1_title: "Commission 1: [Project 1 Name]", p1_desc: "Brief description of the technical commission and methodology used.",
+        p2_title: "Commission 2: [Project 2 Name]", p2_desc: "Brief description of the technical commission and economic analysis.",
+        colab_btn_1: "Open Google Colab (Project 1)", colab_btn_2: "Open Google Colab (Project 2)",
+        charts_title: "Charts & data analysis", gallery_title: "Comparison: Original vs. Final finish",
+        lbl_original: "Original photo", lbl_final: "Final finish", lbl_cost: "Estimated cost:",
+        lbl_buildable: "Actually buildable:", lbl_errors: "Errors in the image:",
+        team_role: "Technical Architecture & Building Students · EPS, University of Lleida (UdL)",
+        team_uni: "EPS · University of Lleida (UdL)", team_cv_title: "Resume summary",
+        team_skills_title: "Tools & skills",
+        contact_title: "Contact", contact_sub: "Write to us for any technical inquiry or quote in Lleida.",
+        form_name: "Name", form_email: "Email", form_msg: "Message", form_send: "Send message",
+        contact_info_title: "Professional email", contact_info_note: "Serving projects in Lleida and surroundings."
+      }
+    };
+
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+    }
+  </script>
+</body>
+</html>
