@@ -249,6 +249,16 @@
       background: #ffffff;
       color: var(--text);
     }
+    /* Fa que els gràfics es vegin sencers i es puguin clicar */
+    .chart-card img,
+    .graph-card img,
+    .charts-grid img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      cursor: zoom-in;
+      border-radius: 4px;
+    }
   </style>
 </head>
 <body>
@@ -671,7 +681,7 @@
       });
     }
 // Obre la foto en gran quan hi fas clic
-      document.querySelectorAll('.compare-pair img').forEach(img => {
+      document.querySelectorAll('.compare-pair img, .chart-card img, .graph-card img, .charts-grid img').forEach(img => {
         img.addEventListener('click', () => {
           document.getElementById('lightbox-img').src = img.src;
           document.getElementById('lightbox').classList.add('active');
